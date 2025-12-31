@@ -1,0 +1,101 @@
+:root{
+	--bg:#000;
+	--fg:#fff;
+}
+
+html,body{
+	margin:0;
+	height:100%;
+	background:var(--bg);
+	color:var(--fg);
+	font-family:system-ui,Segoe UI,Roboto,Arial;
+}
+
+#startOverlay{
+	position:fixed;
+	inset:0;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	background:#000;
+	z-index:100;
+	cursor:pointer;
+}
+
+.start-text{
+	font-size:6vw;
+	font-weight:700;
+	animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+	0%{opacity:.5}
+	50%{opacity:1}
+	100%{opacity:.5}
+}
+
+#countdown{
+	position:fixed;
+	inset:0;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:12vw;
+	font-weight:800;
+	opacity:1;
+	transform:scale(1);
+	transition:opacity .6s ease, transform .6s ease;
+	z-index:20;
+}
+
+#countdown.fade-out{
+	opacity:0;
+	transform:scale(.95);
+}
+
+#videoOverlay{
+	position:fixed;
+	inset:0;
+	background:#000;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	opacity:0;
+	transition:opacity 1s ease;
+	z-index:30;
+}
+
+#videoOverlay.show{
+	opacity:1;
+}
+
+#snapVideo{
+	width:100%;
+	height:100%;
+	object-fit:cover;
+}
+
+#final{
+	position:fixed;
+	inset:0;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	z-index:40;
+}
+
+.message{
+	font-size:7vw;
+	font-weight:800;
+	text-align:center;
+	animation:fadeIn 1s ease both;
+}
+
+@keyframes fadeIn{
+	from{opacity:0; transform:scale(.95)}
+	to{opacity:1; transform:scale(1)}
+}
+
+.hidden{
+	display:none;
+}
